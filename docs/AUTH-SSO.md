@@ -1,0 +1,2 @@
+# Authentification institutionnelle
+Décision validée : Google Identity / OpenID Connect, domaine académique @uca.ac.ma. Le bouton est volontairement désactivé jusqu'au raccordement réel. Le sélecteur de profils de démonstration reste fonctionnel pour les tests avec données fictives uniquement. À réaliser : projet Google Cloud, clients OAuth, domaines et URI de redirection, vérification serveur des jetons et du domaine hd, association au compte ERP, habilitations et sessions sécurisées, fédération des applications. Désactiver le mode démonstration en production.
