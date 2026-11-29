@@ -176,7 +176,7 @@ export const STATUTORY_GRID_VERSIONS: StatutoryGridVersion[] = [
 ];
 
 export function getAllGridVersions(): StatutoryGridVersion[] {
-  return STATUTORY_GRID_VERSIONS;
+  try { const stored=localStorage.getItem('sirh-statutory-versions-v1'); if(stored){const parsed=JSON.parse(stored);if(Array.isArray(parsed)&&parsed.length)return parsed as StatutoryGridVersion[];} } catch {} return JSON.parse(JSON.stringify(STATUTORY_GRID_VERSIONS));
 }
 
 export function getGridVersionById(
@@ -187,7 +187,7 @@ export function getGridVersionById(
     return customGrid;
   }
   return (
-    STATUTORY_GRID_VERSIONS.find((g) => g.versionId === versionId) ??
+    getAllGridVersions().find((g) => g.versionId === versionId) ??
     customGrid ??
     STATUTORY_GRID_VERSIONS[0]
   );
@@ -310,4 +310,13 @@ export function getNextRankInGrade(
     return null;
   }
   return ranks[idx + 1].rang;
+}
+
+export function publishGrid(d:StatutoryGridVersion,people:import('../core/model').Person[]):StatutoryGridVersion[]|string{
+const versions=getAllGridVersions();if(!d.versionId.trim()||!d.label.trim()||!d.decreeRef.trim())return 'Identifiant, libellé et référence requis';
+if(!/^\d{4}-\d{2}-\d{2}$/.test(d.effectiveDate)||!Number.isFinite(Date.parse(d.effectiveDate))||new Date(d.effectiveDate).toISOString().slice(0,10)!==d.effectiveDate)return 'Date invalide';
+if(versions.some(v=>v.versionId===d.versionId||v.effectiveDate>=d.effectiveDate))return 'Identifiant unique et date postérieure aux versions existantes requis';
+if(people.some(p=>(p.careerHistory||[]).some(e=>e.effectiveDate>=d.effectiveDate)))return 'Date en conflit avec des mouvements historiques enregistrés';
+for(const c of Object.values(CadreCode)){const grades=d.cadres[c]?.grades;if(!grades?.length||new Set(grades.map(g=>g.grade)).size!==grades.length)return 'Grades invalides';for(const g of grades){if(!g.ranks.length||g.ranks.some((r,i)=>r.rang!==i+1||r.rang>6||!Number.isSafeInteger(r.indice)||r.indice<=0))return 'Rangs consécutifs et indices entiers positifs requis';}}
+const next=[...versions,JSON.parse(JSON.stringify(d))];try{localStorage.setItem('sirh-statutory-versions-v1',JSON.stringify(next))}catch{return 'Échec de la persistance locale'}return next;
 }
