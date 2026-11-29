@@ -1,0 +1,2 @@
+# Administration Technique
+04.1–04.2 : navigation structurée, tableau de bord et catalogue dynamique local. MCH → PES et Appels à projets ouvrent leurs URL externes. Promotion reste interne en attendant le déploiement. Les profils initiaux sont des hypothèses de démonstration modifiables. Les accès par rôle filtrent le portail, pas les applications distantes. Les comptes nominatifs, groupes, permissions granulaires, logos personnalisés, SSO Google et API sécurisées restent à développer. Aucun changement métier RH. Recette et compilation à confirmer.
