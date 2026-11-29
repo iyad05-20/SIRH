@@ -1,0 +1,2 @@
+# 04.7 — Audit, configuration et supervision
+Journal structuré local, catégories, recherche, pagination et export JSON filtré. Historique textuel conservé sans attribution inventée. Connexions et déconnexions simulées journalisées. Configuration du titre et de l’annonce du portail; email support enregistré mais pas affiché. Supervision des états configurés uniquement, aucune mesure réseau. Pas de journal inviolable, backend, sauvegarde ni SSO. Compilation et recette à confirmer.
