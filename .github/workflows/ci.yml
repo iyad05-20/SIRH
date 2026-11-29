@@ -1,4 +1,4 @@
-name: Starter build
+name: RH validation
 on:
   push:
     branches: [main]
@@ -13,3 +13,4 @@ jobs:
           node-version: '22'
       - run: npm install
       - run: npm run build
+      - run: npm test
