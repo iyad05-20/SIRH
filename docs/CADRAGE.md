@@ -1,0 +1,6 @@
+# Cadrage révisé — SIRH-UCA V1.0
+Socle ERP universitaire : portail, identité unique, registre des modules, habilitations, référentiels, notifications, audit et design system. Modules indépendants Gestion RH, Promotion-UCA, MCH → PES et extensions futures. Gestion locale par établissement, consolidation centrale. Référentiel RH unique et historique daté. Pas de rôle responsable de département. Paie et liquidation des pensions hors périmètre. Les décisions de promotion ne deviennent des événements de carrière définitifs qu'après validation administrative. Préserver les applications existantes. Le prototype ne constitue pas un système sécurisé : API, persistance serveur, validation réglementaire, contrôle des accès, protection des données et tests de recette restent à réaliser.
+## Roadmap
+ERP-01 initialisation; ERP-02 architecture; ERP-03 design system; ERP-04 portail; ERP-05 registre; ERP-06 authentification et habilitations; ERP-07 services transversaux.
+RH-01 référentiels; RH-02 enseignants; RH-03 carrières; RH-04 situations; RH-05 imports et qualité; RH-06 statistiques; RH-07 retraites; RH-08 recrutement et mobilité; RH-09 documents et services.
+INT-01 Promotion-UCA; INT-02 MCH → PES; INT-03 référentiels communs; INT-04 workflows; INT-05 recette.
