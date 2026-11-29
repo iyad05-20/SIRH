@@ -1,6 +1,6 @@
 import type {Person} from '../core/model';
 import type {CareerEvent,RangNumber,AdministrativeSituationRecord,StatutoryGridVersion,CadreCode,GradeCode} from './statutory';
-export type RHDetails={som?:string;cin?:string;fullNameAr?:string;gender?:'H'|'F';specialty?:string;academicEmail?:string;currentRang?:RangNumber;rangEffectiveDate?:string;gradeEffectiveDate?:string;cadreEffectiveDate?:string;retirementDate?:string;gridVersionId?:string;careerHistory?:CareerEvent[]};
+export type RHDetails={som?:string;cin?:string;fullNameAr?:string;gender?:'H'|'F';specialty?:string;academicEmail?:string;currentRang?:RangNumber;rangEffectiveDate?:string;gradeEffectiveDate?:string;cadreEffectiveDate?:string;retirementDate?:string;birthDate?:string;retirementBaseDate?:string;retirementExtensions?:{endDate:string;reference:string}[];gridVersionId?:string;careerHistory?:CareerEvent[]};
 export type LegacyEventDetails={effectiveDate?:string;statutoryEvent?:CareerEvent;situation?:AdministrativeSituationRecord};
 export type Department={id:string;establishmentId:string;name:string;nameAr?:string;active:boolean};
 export type Assignment={id:string;personId:string;establishmentId:string;departmentId?:string;startDate:string;endDate?:string;decisionRef?:string};
