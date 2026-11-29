@@ -1,0 +1,2 @@
+import type {Role} from './model';
+export type DemoUser={id:string;name:string;email:string;primary:Exclude<Role,'technique'>;roles:Exclude<Role,'technique'>[];etab:string;active:boolean;access:Record<string,'none'|'read'|'write'>};
