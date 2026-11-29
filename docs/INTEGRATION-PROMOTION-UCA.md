@@ -1,0 +1,10 @@
+# Référence métier Promotion-UCA
+Source : https://github.com/Wboua/promotion-UCA/tree/254b6167cc728d15c082060666a069eb9d6d3bc3
+Lecture seule. SIRH est propriétaire cible des identités RH, affectations, positions, carrières et situations; Promotion conserve campagnes, invitations, commissions, évaluations et décisions. Aucun résultat ne modifie automatiquement la carrière.
+## Correspondances
+ProfessorRecord.id → Person.id (identifiants locaux conservés; rapprochement inter-applications futur); fullName → nom; establishmentCode → etab; department → departement; currentCadre → cadre; currentGrade → grade. SOM, CIN, nom arabe, genre, spécialité, rang, dates d'effet, retraite et historique sont ajoutés comme champs facultatifs. Email académique et date d'effet cadre sont des extensions SIRH. Les anciennes dates et références restent intactes. Aucun rang, indice, identité ou historique inventé. Les événements historiques génériques ne sont pas convertis automatiquement en actes statutaires.
+## Sources
+src/types/statutory.ts : sous-ensemble RH repris; src/services/statutoryGridService.ts : grille et fonctions reprises sans validation réglementaire indépendante. La fonction source getGridVersionForDate ignore la date; ne pas l'utiliser pour reconstituer le passé. Utiliser gridAtDate et positionIndex, qui retournent null si la référence manque. Une seule version de grille est disponible dans la source.
+WorkforceView, ProfessorCareerModal, AdministrativeSituationsView, StatutoryRegistryView et StatsEvolutionView : références pour les étapes suivantes, non importées.
+## Migration
+Les 18 dossiers fictifs SIRH et les données localStorage existantes sont conservés. Normalisation non destructive au chargement, persistance lors d'une modification. Sept établissements de démonstration issus des codes de Promotion, sans noms d'administrateurs ni dossiers nominatifs. Department et Assignment sont des contrats futurs, pas des tables persistées. Aucun SSO, API, synchronisation ou dépendance Git runtime. Compilation et recette à confirmer.
