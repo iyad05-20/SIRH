@@ -1,0 +1,2 @@
+# Portail ERP — Mes applications
+Portail sans sidebar métier, identité institutionnelle, grille filtrée selon les rôles et modules actifs, recherche, favoris locaux par profil, notifications et menu profil. Les modules conservent leurs workspaces. Les cartes Promotion et MCH → PES indiquent une intégration prévue. Les habilitations sont simulées côté client. À traiter ultérieurement : création des utilisateurs par le Super Administrateur ERP, rôles multiples, périmètres et lecture seule, autorisations serveur. Compilation et recette visuelle à confirmer.
