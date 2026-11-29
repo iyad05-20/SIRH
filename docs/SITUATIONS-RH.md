@@ -1,0 +1,2 @@
+# 05.7 Situations administratives
+Inspiré de AdministrativeSituationsView.tsx de Promotion-UCA (254b6167cc728d15c082060666a069eb9d6d3bc3). Registre structuré dans events, filtres, création/modification/clôture par date de fin, statuts calculés, cockpit local et dossier. Anciennes lignes conservées sans déduction. Chevauchements de périodes structurées bloqués par précaution, règle à valider. Permission career réutilisée. Pas d'export nominatif, diagnostic, fichier médical, confirmation de reprise ni historique avant/après. Prototype local; compilation et recette à confirmer.

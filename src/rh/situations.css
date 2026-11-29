@@ -1,0 +1,1 @@
+.rh-situations{display:grid;gap:18px}.rh-sit-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.rh-sit-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:16px 0}.rh-sit-form label{display:grid;gap:6px}.rh-sit-scroll{overflow:auto}.rh-situations .ds-card{min-width:0}
