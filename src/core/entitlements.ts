@@ -1,0 +1,4 @@
+import type {DemoUser} from './users';
+import type {AppEntry} from './catalog';
+import {resolveAccess,type UserGroup,type Access} from './groups';
+export function inspectEntitlement(user:DemoUser,app:AppEntry,groups:UserGroup[],disabled:string[]){const direct=user.access[app.id]||'inherit';const sources=groups.filter(g=>g.memberIds.includes(user.id)&&g.access[app.id]&&g.access[app.id]!=='none');const granted=resolveAccess(user,groups,[app.id])[app.id];const blocked=!user.active?'Compte inactif':app.id==='admin'?'Réservé au profil technique':!app.active||disabled.includes(app.id)?'Application inactive':'';const effective:Access=blocked?'none':granted;return {direct,sources,granted,effective,blocked,origin:direct!=='inherit'?'Individuelle':sources.some(g=>g.active)?'Groupes':'Aucune attribution'}}

@@ -1,0 +1,2 @@
+# 04.6 — Habilitations avancées
+Vue par utilisateur, application et profils rapides; filtres, provenance des droits, statut, périmètre et permissions RH. Le résolveur partagé applique les règles existantes et masque les applications inactives. La vue est en lecture seule; modifications dans les référentiels. Les profils rapides sont séparés des comptes personnalisés. Pas de permissions distantes, pas de cumul des rôles complémentaires, pas de sécurité serveur. Compilation et recette à confirmer.
