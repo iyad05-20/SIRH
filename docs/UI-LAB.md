@@ -1,0 +1,2 @@
+# UI Lab 2.0
+Démarrer npm run dev et ouvrir /ui-lab.html. Entrée HTML séparée, non liée depuis le portail et non incluse dans le build Vite standard (sauf configuration locale multi-entrée). Catalogue de huit sections interactives, données fictives. Tester recherche, pagination, formulaires, navigation, modale, drawer, notifications et responsive. Aucune action ne touche les données métiers. La compilation TypeScript et la recette navigateur restent à vérifier.
