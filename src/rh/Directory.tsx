@@ -5,10 +5,9 @@ import type {Person} from '../core/model';
 import type {Establishment,OrgDepartment} from './Organization';
 import './directory.css';
 const norm=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const date=(s?:string)=>s&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))?s:'';
+import {valid,seniority as age,incomplete} from './rules';
+const date=(s?:string)=>valid(s)?s:'';
 const fmt=(s?:string)=>date(s)?date(s).split('-').reverse().join('/'):'—';
-function age(s:string|undefined,ref:string){const d=date(s);if(!d||!date(ref)||d>ref)return '—';const a=d.split('-').map(Number),b=ref.split('-').map(Number);let months=(b[0]-a[0])*12+b[1]-a[1]-(b[2]<a[2]?1:0);return Math.floor(months/12)+' a '+months%12+' m'}
-const incomplete=(p:Person)=>!p.departement||!date(p.recrutement)||!p.currentRang||!date(p.gradeEffectiveDate)||!date(p.rangEffectiveDate);
 type Props={people:Person[];establishments:Establishment[];departments:OrgDepartment[];central:boolean;personal:boolean;canCreate:boolean;canEdit:boolean;onCreate:()=>void;onSelect:(p:Person)=>void;onEdit:(p:Person)=>void;onExport:()=>void};
 const cols=[['etab','Établissement'],['dep','Département'],['cadre','Cadre'],['grade','Grade'],['rang','Rang'],['cadreDate','Effet cadre'],['gradeDate','Effet grade'],['rangDate','Effet rang'],['recrut','Recrutement'],['ancien','Anc. carrière'],['ancienGrade','Anc. grade'],['last','Dernier mouvement'],['quality','Complétude']] as const;
 function cell(p:Person,k:string,ref:string):string{switch(k){case'etab':return p.etab;case'dep':return p.departement||'—';case'cadre':return p.cadre;case'grade':return p.grade;case'rang':return String(p.currentRang??'—');case'cadreDate':return fmt(p.cadreEffectiveDate);case'gradeDate':return fmt(p.gradeEffectiveDate);case'rangDate':return fmt(p.rangEffectiveDate);case'recrut':return fmt(p.recrutement);case'ancien':return age(p.recrutement,ref);case'ancienGrade':return age(p.gradeEffectiveDate,ref);case'last':return [...(p.careerHistory||[])].filter(e=>date(e.effectiveDate)&&e.effectiveDate<=ref).sort((a,b)=>b.effectiveDate.localeCompare(a.effectiveDate)).map(e=>fmt(e.effectiveDate)+' · '+e.eventType)[0]||'—';case'quality':return incomplete(p)?'À compléter':'Complet selon contrôle';default:return '—'}}

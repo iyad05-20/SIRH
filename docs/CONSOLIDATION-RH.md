@@ -10,3 +10,6 @@ Couche CSS commune, chargée après les styles existants et limitée au workspac
 - 60 départs prévus dans les 10 ans
 - 20 enseignants avec prolongations
 Préserver les données déjà saisies; pas de données personnelles réelles. Ces volumes sont des cibles de recette, non des données actuellement générées.
+
+## C — Cohérence métier (premier lot)
+Services communs rules.ts : dates strictes, ancienneté, échéance administrative et estimation, effectif présumé actif, complétude. Une estimation ne retire pas un enseignant de l'effectif. Date administrative passée ou égale à la référence exclue de l'effectif présumé, sans certifier le départ. Projection exclut les échéances estimées déjà passées. Cockpits, observatoire, annuaire, dossier et qualité partagent les fonctions pertinentes. Préselection carrière corrigée; périodes invalides signalées. Pas de modification des données ni des grilles. Les helpers statutaires historiques, le journal des mouvements, les habilitations et le statut de départ effectif restent à consolider. Compilation et tests non exécutés.
