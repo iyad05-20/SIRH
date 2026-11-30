@@ -1,0 +1,21 @@
+import {describe,it,expect} from 'vitest';
+import {generateDemo} from '../rh/demoData';
+import {establishments} from '../core/model';
+import {createInitialStatutoryGrid} from '../rh/statutoryGridService';
+import {teacherSnapshot,validateProposal,establishmentDTO} from './adapters';
+import type {RHContext} from '../core/rhAccess';
+const ref='2026-11-29',d=generateDemo(establishments,ref),p=d.people[0],grid=createInitialStatutoryGrid(),ctx:RHContext={role:'central',etab:'',access:'read'};
+const snap=(person=p,context=ctx,date=ref)=>teacherSnapshot(person,context,d.establishments,d.departments,[grid],date,ref);
+describe('Interop v1',()=>{
+it('snapshot minimal et sans données sensibles',()=>{const r=snap();expect(r.ok).toBe(true);if(r.ok){expect(r.data.teacherId).toBe(p.id);expect(r.data.position.rank).toBe(p.currentRang);for(const k of ['cin','som','birthDate','careerHistory','academicEmail','retirementDate'])expect(r.data).not.toHaveProperty(k)}});
+it('refuse hors périmètre',()=>expect(snap(p,{role:'local',etab:'AUTRE',access:'read'})).toEqual({ok:false,code:'FORBIDDEN'}));
+it('refuse technique et accès absent',()=>{expect(snap(p,{...ctx,role:'technique'}).ok).toBe(false);expect(snap(p,{...ctx,access:'none'}).ok).toBe(false)});
+it('refuse historique non reconstructible',()=>expect(snap(p,ctx,'2025-01-01')).toEqual({ok:false,code:'HISTORY_UNAVAILABLE'}));
+it('refuse date invalide et future',()=>{expect(snap(p,ctx,'2026-02-30').ok).toBe(false);expect(snap(p,ctx,'2027-01-01').ok).toBe(false)});
+it('refuse données manquantes',()=>expect(snap({...p,currentRang:undefined}).ok).toBe(false));
+it('refuse département inconnu',()=>expect(snap({...p,departement:'INCONNU'})).toEqual({ok:false,code:'UNKNOWN_DEPARTMENT'}));
+it('refuse grille inconnue',()=>expect(snap({...p,gridVersionId:'INCONNUE'})).toEqual({ok:false,code:'UNKNOWN_GRID'}));
+it('catalogue dynamique',()=>expect(establishmentDTO(d.establishments[20]).id).toBe(d.establishments[20].id));
+it('valide une proposition sans mutation',()=>{const r=snap();if(!r.ok)throw Error(r.code);const g=grid.cadres.MC.grades[1],q={contractVersion:'1.0',transmissionId:'T1',teacherId:p.id,campaignId:'C1',referenceDate:ref,pvReference:'PV-FICTIF',decision:'RETAINED',sourcePosition:r.data.position,targetPosition:{cadre:'MC',grade:g.grade,rank:g.ranks[0].rang,index:g.ranks[0].indice,gridVersionId:grid.versionId},proposedEffectiveDate:ref,ruleVersionId:'RULE-DEMO'};expect(validateProposal(q,[grid]).ok).toBe(true);expect(validateProposal({...q,targetPosition:{...q.targetPosition,index:0}},[grid]).ok).toBe(false);expect(p.grade).toBe('A')});
+it('refuse payload malformé et version inconnue',()=>{for(const x of [null,[],{}, {contractVersion:'2.0'}])expect(validateProposal(x,[grid]).ok).toBe(false)});
+});
