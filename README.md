@@ -1,3 +1,18 @@
-# SIRH-UCA V1.0 — Starter Kit
-Prototype React/TypeScript/Vite, données exclusivement fictives. `npm install`, `npm run dev`, puis ouvrir http://localhost:3000. `npm run build` vérifie TypeScript et construit le frontend.
-Le portail est indépendant de Promotion-UCA. Profils simulés, registre local des modules, annuaire RH, édition de dossiers, événements et journal local. Les données restent dans localStorage du navigateur. Ne jamais utiliser de données réelles. Les modules Promotion et MCH → PES sont des points d'intégration, non des applications réimplémentées. Aucun backend, SSO, contrôle d'accès serveur ou calcul statutaire officiel. La paie est exclue. Les départements sont des structures, sans rôle responsable. Les événements ne modifient pas automatiquement la position statutaire.
+# SIRH-UCA
+
+Unified repository containing the **SIRH-UCA** frontend and Laravel **SuperRH** backend structure.
+
+## Structure
+
+- `frontend/` — React 19 / TypeScript / Vite 6 prototype (`SIRH-UCA V1.0`, fictional demo data only)
+- `backend/` — Standard Laravel backend skeleton (comment-only blueprint) and beginner implementation plans:
+  - `backend/plans/ibtissam.md` — Frontend ↔ Backend & Inter-app requests plan
+  - `backend/plans/rayan.md` — Controllers, Services & Flexible DB Models plan
+
+## Quick Start (Frontend)
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
